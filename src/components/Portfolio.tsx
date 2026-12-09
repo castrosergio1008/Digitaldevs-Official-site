@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import { projects, type ProjectKey } from '@/lib/content'
 import Reveal from './Reveal'
@@ -7,6 +8,13 @@ const HINTS: Record<ProjectKey, [string, string]> = {
   taskmanager: ['from-cta to-coral', 'GET /api/tasks'],
   dashboard: ['from-accent to-emerald-400', '▲ Dashboard'],
   portfolio: ['from-[#7c3aed] to-coral', '◉ Portfolio'],
+}
+
+const PREVIEW_ALTS: Record<ProjectKey, string> = {
+  saasify: 'Captura de la landing page de SaaSify',
+  taskmanager: 'Captura de Task Manager API',
+  dashboard: 'Captura del panel de administración Admin Dashboard',
+  portfolio: 'Captura del sitio portfolio personal',
 }
 
 export default function Portfolio() {
@@ -35,22 +43,39 @@ export default function Portfolio() {
                   rel="noreferrer"
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-edge bg-surface transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5"
                 >
-                  <div className={`relative flex h-40 items-center justify-center bg-gradient-to-br ${grad} p-6`}>
-                    <div className="absolute inset-x-4 top-3 flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-                      <span className="ml-2 font-mono text-[11px] text-white/80">{hint}</span>
+                  {p.preview ? (
+                    <div className="relative aspect-video w-full overflow-hidden bg-surface">
+                      <Image
+                        src={p.preview}
+                        alt={PREVIEW_ALTS[p.key]}
+                        width={1120}
+                        height={630}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1152px) 50vw, 544px"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
-                    <div className="mt-6 w-full font-mono text-sm text-white/90">
-                      <div className="mb-1 rounded-lg bg-white/10 px-3 py-2 backdrop-blur-sm">
-                        <span className="text-white/50">$</span> digital-devs build --{p.tag.toLowerCase()}
+                  ) : (
+                    <div
+                      className={`relative flex aspect-video w-full items-center justify-center bg-gradient-to-br ${grad} p-6`}
+                    >
+                      <div className="absolute inset-x-4 top-3 flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                        <span className="ml-2 font-mono text-[11px] text-white/80">{hint}</span>
                       </div>
-                      <div className="ml-4 rounded-lg bg-white/10 px-3 py-2 backdrop-blur-sm">
-                        <span className="text-emerald-300">✓</span> {p.title}
+                      <div className="mt-6 w-full font-mono text-sm text-white/90">
+                        <div className="mb-1 rounded-lg bg-white/10 px-3 py-2 backdrop-blur-sm">
+                          <span className="text-white/50">$</span> digital-devs build --{p.tag.toLowerCase()}
+                        </div>
+                        <div className="ml-4 rounded-lg bg-white/10 px-3 py-2 backdrop-blur-sm">
+                          <span className="text-emerald-300">✓</span> {p.title}
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-2">

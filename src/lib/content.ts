@@ -140,6 +140,11 @@ export type Project = {
   url: string
   description: string
   tech: string[]
+  /**
+   * Public ASCII path to a real screenshot of the live site (captured
+   * 2026-12-08). Absent -> the styled fallback mock is rendered instead.
+   */
+  preview?: string
 }
 
 export const projects: Project[] = [
@@ -149,6 +154,7 @@ export const projects: Project[] = [
     tag: 'Landing',
     type: 'Landing page',
     url: 'https://saasify-landing-mu.vercel.app/',
+    preview: '/projects/saasify.webp',
     description: 'Landing page responsiva optimizada para conversión con hero, features, pricing y testimonios.',
     tech: ['React', 'Tailwind CSS', 'Vite'],
   },
@@ -167,6 +173,7 @@ export const projects: Project[] = [
     tag: 'Dashboard',
     type: 'Panel de administración',
     url: 'https://dashboard-admin-mu-beige.vercel.app/',
+    preview: '/projects/dashboard.webp',
     description: 'Panel con gráficos interactivos de rendimiento, gestión de tareas y diseño completamente responsivo.',
     tech: ['React', 'Recharts', 'Context API'],
   },
@@ -176,6 +183,7 @@ export const projects: Project[] = [
     tag: 'Portfolio',
     type: 'Sitio personal',
     url: 'https://portafolio-ten-zeta-22.vercel.app/',
+    preview: '/projects/portfolio.webp',
     description: 'Sitio portfolio en tema oscuro con skills, sección de proyectos y formulario de contacto. 100% responsive.',
     tech: ['React', 'Tailwind CSS', 'Vite'],
   },

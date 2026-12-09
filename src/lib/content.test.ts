@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { getServiceBySlug, getServicePaths, services, team } from './content'
+import { getServiceBySlug, getServicePaths, projects, services, team } from './content'
 
 const APPROVED_SLUGS = [
   'sitios-web',
@@ -96,5 +98,44 @@ describe('team', () => {
     const names = team.map((m) => m.name)
     expect(new Set(keys).size).toBe(keys.length)
     expect(new Set(names).size).toBe(names.length)
+  })
+})
+
+describe('projects', () => {
+  it('has exactly four projects with unique keys', () => {
+    expect(projects).toHaveLength(4)
+    const keys = projects.map((p) => p.key)
+    expect(new Set(keys).size).toBe(keys.length)
+  })
+
+  it('has unique https urls', () => {
+    const urls = projects.map((p) => p.url)
+    expect(new Set(urls).size).toBe(urls.length)
+    for (const url of urls) {
+      expect(url, `url must use https: ${url}`).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('uses an ASCII preview path and the file exists when present', () => {
+    for (const project of projects) {
+      if (project.preview === undefined) continue
+      expect(project.preview, `preview pattern for ${project.key}`).toMatch(
+        /^\/projects\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/,
+      )
+      const filePath = path.resolve(process.cwd(), 'public', `.${project.preview}`)
+      expect(existsSync(filePath), `preview file missing for ${project.key}: ${project.preview}`).toBe(true)
+    }
+  })
+
+  it('keeps taskmanager without a preview (documented fallback)', () => {
+    const taskmanager = projects.find((p) => p.key === 'taskmanager')
+    expect(taskmanager?.preview).toBeUndefined()
+  })
+
+  it('defines a preview for saasify, dashboard and portfolio', () => {
+    for (const key of ['saasify', 'dashboard', 'portfolio'] as const) {
+      const project = projects.find((p) => p.key === key)
+      expect(project?.preview, `preview for ${key}`).toBeDefined()
+    }
   })
 })
