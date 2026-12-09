@@ -53,14 +53,14 @@ test.describe('header — services dropdown (desktop)', () => {
     await expect(page.locator('#services-menu')).toHaveCount(0)
   })
 
-  test('keeps the six nav links while collapsed and twelve while open', async ({ page }) => {
+  test('keeps the seven nav links while collapsed and thirteen while open', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
 
     const nav = page.getByRole('navigation', { name: 'Menú principal' })
-    await expect(nav.getByRole('link')).toHaveCount(6)
+    await expect(nav.getByRole('link')).toHaveCount(7)
 
     const trigger = await openDesktopDropdown(page)
-    await expect(nav.getByRole('link')).toHaveCount(12)
+    await expect(nav.getByRole('link')).toHaveCount(13)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
   })
 
@@ -117,7 +117,7 @@ test.describe('header — services dropdown (mobile)', () => {
     await expect(mobileNav).toBeVisible()
 
     const trigger = page.getByRole('button', { name: triggerName })
-    await expect(mobileNav.getByRole('link')).toHaveCount(7)
+    await expect(mobileNav.getByRole('link')).toHaveCount(8)
 
     await trigger.click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')

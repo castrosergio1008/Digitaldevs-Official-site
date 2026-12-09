@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
 
-const NAV_HREFS = ['/servicios', '#stack', '#proceso', '#portafolio', '#precios', '#faq']
+const NAV_HREFS = ['/servicios', '#stack', '#equipo', '#proceso', '#portafolio', '#precios', '#faq']
 
-const SECTION_IDS = ['servicios', 'stack', 'proceso', 'portafolio', 'precios', 'faq', 'contacto']
+const SECTION_IDS = ['servicios', 'stack', 'equipo', 'proceso', 'portafolio', 'precios', 'faq', 'contacto']
 
 test.describe('smoke — Digital-devs landing', () => {
   test('home loads with the correct title', async ({ page }) => {

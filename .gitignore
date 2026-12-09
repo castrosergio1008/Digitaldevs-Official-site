@@ -43,3 +43,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# team source material: private originals kept locally, never committed.
+# The optimized WebP portraits live in public/team/.
+ana_castañeda.jpeg
+sergio_castro.png
+CV - *.pdf

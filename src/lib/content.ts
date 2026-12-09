@@ -94,6 +94,36 @@ export const stack: StackGroup[] = [
   { name: 'Infra y calidad', icon: 'rocket', items: ['Git', 'GitHub', 'Docker', 'Vercel', 'JWT', 'Swagger'] },
 ]
 
+export type TeamMember = {
+  key: 'ana' | 'sergio'
+  name: string
+  role: string
+  bio: string
+  skills: string[]
+  image: string
+}
+
+// Team section content, frozen in the approved design doc (§4.4). Texts are
+// verifiable against the CVs: no senior titles or unbacked years of experience.
+export const team: TeamMember[] = [
+  {
+    key: 'ana',
+    name: 'Ana Yerardine Castañeda',
+    role: 'Desarrolladora Frontend',
+    bio: 'Tecnóloga en Análisis y Desarrollo de Software del SENA. Construye interfaces con React y JavaScript, y aporta en levantamiento de requerimientos, documentación técnica y depuración de errores. Le motiva crear experiencias web claras, responsivas y fáciles de usar.',
+    skills: ['React', 'JavaScript', 'HTML5 & CSS3', 'SQL / NoSQL', 'Git & Vercel', 'Diseño responsivo'],
+    image: '/team/ana-castaneda.webp',
+  },
+  {
+    key: 'sergio',
+    name: 'Sergio Castro',
+    role: 'Desarrollador Web',
+    bio: 'Tecnólogo en Análisis y Desarrollo de Software del SENA, cursando Tecnólogo en Gestión e Implementación de Bases de Datos. Desarrolla aplicaciones web como proyectos personales y aporta 14 años de experiencia en liderazgo, comunicación y gestión de equipos.',
+    skills: ['React', 'JavaScript', 'Python', 'SQL / NoSQL', 'Git & Vercel', 'Liderazgo y gestión'],
+    image: '/team/sergio-castro.webp',
+  },
+]
+
 export type ProcessStep = { step: string; title: string; description: string }
 
 export const process: ProcessStep[] = [

@@ -2,6 +2,7 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import Services from '@/components/Services'
 import Stack from '@/components/Stack'
+import Team from '@/components/Team'
 import Process from '@/components/Process'
 import Portfolio from '@/components/Portfolio'
 import Pricing from '@/components/Pricing'
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Stack />
+        <Team />
         <Process id="proceso" />
         <Portfolio />
         <Pricing id="precios" />

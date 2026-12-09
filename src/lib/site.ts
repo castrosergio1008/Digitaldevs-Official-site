@@ -38,6 +38,7 @@ export const site = {
 export const nav = [
   { href: '/servicios', label: 'Servicios' },
   { href: '#stack', label: 'Stack' },
+  { href: '#equipo', label: 'Equipo' },
   { href: '#proceso', label: 'Proceso' },
   { href: '#portafolio', label: 'Portafolio' },
   { href: '#precios', label: 'Inversión' },
