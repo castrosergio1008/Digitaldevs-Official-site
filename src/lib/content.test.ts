@@ -59,18 +59,17 @@ describe('team', () => {
     expect(team).toHaveLength(2)
   })
 
-  it('every member has non-empty key, name, role and bio', () => {
+  it('every member has non-empty key, name and role', () => {
     for (const member of team) {
       expect(member.key, `missing key`).toBeTruthy()
       expect(member.name, `missing name for ${member.key}`).toBeTruthy()
       expect(member.role, `missing role for ${member.key}`).toBeTruthy()
-      expect(member.bio, `missing bio for ${member.key}`).toBeTruthy()
     }
   })
 
-  it('keeps bios under 320 characters', () => {
+  it('uses the approved professional title as role', () => {
     for (const member of team) {
-      expect(member.bio.length, `bio too long for ${member.key}`).toBeLessThan(320)
+      expect(member.role, `role for ${member.key}`).toBe('Analista y Desarrollador de Software')
     }
   })
 

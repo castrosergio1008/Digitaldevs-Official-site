@@ -31,8 +31,7 @@ export default function Team() {
                 />
                 <h3 className="mt-5 text-lg font-bold tracking-tight text-fg">{member.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-primary">{member.role}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{member.bio}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-5 flex flex-wrap gap-1.5">
                   {member.skills.map((skill) => (
                     <span
                       key={skill}
