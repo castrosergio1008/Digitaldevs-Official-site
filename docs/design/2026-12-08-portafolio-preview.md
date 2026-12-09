@@ -20,18 +20,18 @@ terminal). El cliente quiere ver **capturas reales** de cada proyecto, y que cua
 captura se mantenga el mock actual.
 
 Decisión: se añade un campo opcional `preview` a cada proyecto. Si existe, la tarjeta muestra
-la captura; si no, muestra el mock de siempre. Se capturan los 3 sitios que están vivos
-(SaaSify, Admin Dashboard, Portfolio Personal). **Task Manager API está caída (HTTP 500)** y no
-se captura ni se inventa: conserva el mock.
+la captura; si no, muestra el mock de siempre. Se capturan los 4 sitios que están vivos
+(SaaSify, Admin Dashboard, Portfolio Personal, D'Adriana Tienda). **Task Manager API está caída
+(HTTP 500)** y no se captura ni se inventa: conserva el mock.
 
-Las capturas son **fotos del sitio tomadas el 2026-12-08**; pueden quedar desactualizadas si el
-sitio cambia (ver §6 y §10).
+Las capturas originales son **fotos del sitio tomadas el 2026-12-08**; la de D'Adriana Tienda se
+tomó el 2026-12-09. Pueden quedar desactualizadas si el sitio cambia (ver §6 y §10).
 
 ---
 
 ## 1. Contexto y problema
 
-`src/components/Portfolio.tsx` pinta 4 tarjetas desde `projects` (`src/lib/content.ts`). La parte
+`src/components/Portfolio.tsx` pinta 5 tarjetas desde `projects` (`src/lib/content.ts`). La parte
 superior hoy es un bloque `h-40` con gradiente (por `HINTS`), 3 puntos de ventana y un mock de
 terminal (`$ digital-devs build --{tag}` / `✓ {title}`). Cada tarjeta es un `<a>` a `p.url` y
 luego muestra tag, título, descripción, tech y "Ver proyecto en vivo".
@@ -39,7 +39,7 @@ luego muestra tag, título, descripción, tech y "Ver proyecto en vivo".
 Problema: el mock no muestra el proyecto real; el visitante no puede hacerse una idea visual del
 resultado. El cliente ya eligió el enfoque: **capturas reales + fallback** al mock actual.
 
-Estado de URLs (verificado con `curl` el 2026-12-08):
+Estado de URLs (verificado con `curl` el 2026-12-08; dadriana el 2026-12-09):
 
 | Proyecto | URL | Estado |
 |---|---|---|
@@ -47,6 +47,7 @@ Estado de URLs (verificado con `curl` el 2026-12-08):
 | taskmanager | `https://task-manager-api-tau-roan.vercel.app/` | **500** (caída) |
 | dashboard | `https://dashboard-admin-mu-beige.vercel.app/` | 200 |
 | portfolio | `https://portafolio-ten-zeta-22.vercel.app/` | 200 |
+| dadriana | `https://dadriana-tienda.vercel.app/` | 200 |
 
 ---
 
@@ -108,15 +109,15 @@ export type Project = {
 - Criterio de uso: **si `preview` existe, se muestra la captura; si no existe, se muestra el
   fallback**. No hay más condiciones (no se comprueba en runtime si el archivo existe: lo
   garantizan los tests y el script de captura).
-- Se añade `preview` a `saasify`, `dashboard` y `portfolio`. `taskmanager` queda **sin**
-  `preview`.
+- Se añade `preview` a `saasify`, `dashboard`, `portfolio` y `dadriana`. `taskmanager` queda
+  **sin** `preview`.
 
 ### 4.2 Assets (valores exactos)
 
 | Concepto | Valor |
 |---|---|
 | Carpeta | `public/projects/` |
-| Nomenclatura | `<project-key>.webp` (ASCII, kebab-case): `saasify.webp`, `dashboard.webp`, `portfolio.webp` |
+| Nomenclatura | `<project-key>.webp` (ASCII, kebab-case): `saasify.webp`, `dashboard.webp`, `portfolio.webp`, `dadriana.webp` |
 | Captura (Playwright) | viewport **1280×720**, `deviceScaleFactor: 1`, **viewport-only** (`fullPage: false`) |
 | Dimensiones finales | **1120×630** (16:9, mismo ratio que la captura: no hay recorte) |
 | Formato | **WebP**, `-strip`, `-quality 80` |
@@ -159,6 +160,7 @@ const TARGETS = [
   { key: 'saasify',   url: 'https://saasify-landing-mu.vercel.app/',       out: 'public/projects/saasify.webp' },
   { key: 'dashboard', url: 'https://dashboard-admin-mu-beige.vercel.app/', out: 'public/projects/dashboard.webp' },
   { key: 'portfolio', url: 'https://portafolio-ten-zeta-22.vercel.app/',   out: 'public/projects/portfolio.webp' },
+  { key: 'dadriana',  url: 'https://dadriana-tienda.vercel.app/',         out: 'public/projects/dadriana.webp' },
 ]
 ```
 
@@ -177,6 +179,7 @@ const PREVIEW_ALTS: Record<ProjectKey, string> = {
   taskmanager: 'Captura de Task Manager API',
   dashboard: 'Captura del panel de administración Admin Dashboard',
   portfolio: 'Captura del sitio portfolio personal',
+  dadriana: "Captura de la tienda en línea D'Adriana Tienda",
 }
 ```
 
@@ -205,7 +208,7 @@ const PREVIEW_ALTS: Record<ProjectKey, string> = {
 
 Decisiones:
 - **`aspect-video` (16:9) en ambas ramas.** La tarjeta pasa de `h-40` (160 px) a 16:9: ~306 px de
-  alto en desktop (columna ~544 px) y ~193 px en móvil. Así las 4 tarjetas **mantienen la misma
+  alto en desktop (columna ~544 px) y ~193 px en móvil. Así las 5 tarjetas **mantienen la misma
   altura** aunque una tenga captura y otra fallback. Es un cambio visual consciente y reversible.
 - **`object-cover`** (la imagen ya es 16:9, por lo que no recorta; el `cover` cubre futuros
   assets con otro ratio).
@@ -279,15 +282,15 @@ flowchart TD
 ## 7. Estrategia de testing
 
 Vitest (`src/lib/content.test.ts`, nuevo `describe('projects')`):
-- 4 proyectos; `key` únicas; `url` únicas y `https`.
+- 5 proyectos; `key` únicas; `url` únicas y `https`.
 - Si `preview` está presente: cumple
   `/^\/projects\/[a-z0-9-]+\.(webp|jpg|jpeg|png)$/` **y** el archivo existe en `public/`
   (`existsSync`).
 - `taskmanager` tiene `preview === undefined` (fallback documentado).
-- `saasify`, `dashboard` y `portfolio` tienen `preview` definido.
+- `saasify`, `dashboard`, `portfolio` y `dadriana` tienen `preview` definido.
 
 Playwright (recomendado, nuevo `e2e/portfolio.spec.ts` o en `smoke.spec.ts`):
-- `#portafolio` tiene 4 enlaces; 3 con `<img>` y 1 sin `<img>` (taskmanager).
+- `#portafolio` tiene 5 enlaces; 4 con `<img>` y 1 sin `<img>` (taskmanager).
 - Cada `<img>`: `alt` no vacío, `loading="lazy"`, `naturalWidth > 0`.
 - La tarjeta de taskmanager conserva el mock (texto `digital-devs build --backend`).
 
@@ -300,7 +303,7 @@ Quien valida: `forge-qualis` valida la estrategia; el autor ejecuta
 
 - Cambio pequeño en trunk, sin feature flag (contenido estático visible para todos).
 - No aplica canary (sitio estático en Vercel); rollout = merge + deploy normal.
-- Monitoreo post-deploy: 3 imágenes responden 200 y cargan; 0 errores de consola; LCP sin
+- Monitoreo post-deploy: 4 imágenes responden 200 y cargan; 0 errores de consola; LCP sin
   regresión; alt y `loading` correctos.
 - Rollback: `git revert` del commit (content + componente + assets + script en una sola
   operación). Los `.webp` pueden quedar (inofensivos) o eliminarse en el mismo revert.
@@ -309,17 +312,18 @@ Quien valida: `forge-qualis` valida la estrategia; el autor ejecuta
 
 ## 9. Métricas de éxito
 
-- Las 3 tarjetas con captura muestran imagen real; la de Task Manager API muestra el mock.
+- Las 4 tarjetas con captura muestran imagen real; la de Task Manager API muestra el mock.
 - Cada captura ≤ 60 KB y servida sin 404.
 - 0 errores de consola; `build/lint/typecheck/test` en verde.
 - Sin CLS en el bloque de vista previa; `prefers-reduced-motion` intacto.
-- Los 4 alts propuestos se publican tal cual.
+- Los 5 alts propuestos se publican tal cual.
 
 ---
 
 ## 10. Nota de honestidad
 
-Las capturas son **una fotografía del sitio tomada el 2026-12-08** con `scripts/capture-projects.mjs`.
+Las capturas originales son **una fotografía del sitio tomada el 2026-12-08**; la de D'Adriana
+Tienda se tomó el **2026-12-09**. Todas con `scripts/capture-projects.mjs`.
 No son una garantía de que el sitio se vea igual en el futuro: si el proyecto cambia, la imagen
 puede quedar desactualizada. Se documenta la fecha en `content.ts` (comentario junto a `preview`)
 y en este doc; la recaptura es un comando.
@@ -333,7 +337,8 @@ y en este doc; la recaptura es un comando.
 | `public/projects/saasify.webp` | Nuevo (1120×630, WebP q80) |
 | `public/projects/dashboard.webp` | Nuevo (1120×630, WebP q80) |
 | `public/projects/portfolio.webp` | Nuevo (1120×630, WebP q80) |
-| `src/lib/content.ts` | `preview?: string` en `Project`; `preview` en saasify/dashboard/portfolio; comentario con fecha |
+| `public/projects/dadriana.webp` | Nuevo (1120×630, WebP q80) |
+| `src/lib/content.ts` | `preview?: string` en `Project`; `preview` en saasify/dashboard/portfolio/dadriana; comentario con fecha |
 | `src/components/Portfolio.tsx` | `import Image`, `PREVIEW_ALTS`, rama `preview ? Image : fallback` (fallback intacto, `h-40` → `aspect-video`) |
 | `scripts/capture-projects.mjs` | Nuevo: captura + conversión + verificación de peso |
 | `package.json` | Script `capture:projects` |
@@ -346,9 +351,9 @@ No se toca `next.config.ts`, `globals.css`, `Header.tsx`, `Footer.tsx` ni `page.
 
 ## Criterios de aceptación (implementación)
 
-1. `Project.preview?: string`; `saasify`, `dashboard` y `portfolio` lo definen con rutas
-   `/projects/<key>.webp`; `taskmanager` no.
-2. Los 3 `.webp` existen en `public/projects/`, son 1120×630, WebP, ≤ 60 KB, nombres ASCII.
+1. `Project.preview?: string`; `saasify`, `dashboard`, `portfolio` y `dadriana` lo definen con
+   rutas `/projects/<key>.webp`; `taskmanager` no.
+2. Los 4 `.webp` existen en `public/projects/`, son 1120×630, WebP, ≤ 60 KB, nombres ASCII.
 3. `Portfolio.tsx` usa `next/image` (`width`/`height`/`sizes`/`loading`/`decoding`/`alt`) cuando
    hay `preview`; el fallback reproduce exactamente el mock actual (mismos textos y gradiente) y
    ambas ramas usan `aspect-video`.

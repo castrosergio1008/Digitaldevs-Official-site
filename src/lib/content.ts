@@ -130,7 +130,7 @@ export const process: ProcessStep[] = [
   { step: '04', title: 'Despliegue y soporte', description: 'Publicamos en producción, configuramos dominio y seguridad, y te acompañamos en el día a día.' },
 ]
 
-export type ProjectKey = 'saasify' | 'taskmanager' | 'dashboard' | 'portfolio'
+export type ProjectKey = 'saasify' | 'taskmanager' | 'dashboard' | 'portfolio' | 'dadriana'
 
 export type Project = {
   key: ProjectKey
@@ -141,8 +141,9 @@ export type Project = {
   description: string
   tech: string[]
   /**
-   * Public ASCII path to a real screenshot of the live site (captured
-   * 2026-12-08). Absent -> the styled fallback mock is rendered instead.
+   * Public ASCII path to a real screenshot of the live site. Absent -> the
+   * styled fallback mock is rendered instead. Original previews captured
+   * 2026-12-08; dadriana captured 2026-12-09.
    */
   preview?: string
 }
@@ -186,6 +187,16 @@ export const projects: Project[] = [
     preview: '/projects/portfolio.webp',
     description: 'Sitio portfolio en tema oscuro con skills, sección de proyectos y formulario de contacto. 100% responsive.',
     tech: ['React', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    key: 'dadriana',
+    title: "D'Adriana Tienda",
+    tag: 'E-commerce',
+    type: 'Tienda en línea',
+    url: 'https://dadriana-tienda.vercel.app/',
+    preview: '/projects/dadriana.webp',
+    description: 'Tienda en línea de cuidado para la piel y el cabello, con atención por WhatsApp y tiendas físicas.',
+    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
   },
 ]
 

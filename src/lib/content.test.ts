@@ -102,8 +102,8 @@ describe('team', () => {
 })
 
 describe('projects', () => {
-  it('has exactly four projects with unique keys', () => {
-    expect(projects).toHaveLength(4)
+  it('has exactly five projects with unique keys', () => {
+    expect(projects).toHaveLength(5)
     const keys = projects.map((p) => p.key)
     expect(new Set(keys).size).toBe(keys.length)
   })
@@ -132,8 +132,8 @@ describe('projects', () => {
     expect(taskmanager?.preview).toBeUndefined()
   })
 
-  it('defines a preview for saasify, dashboard and portfolio', () => {
-    for (const key of ['saasify', 'dashboard', 'portfolio'] as const) {
+  it('defines a preview for saasify, dashboard, portfolio and dadriana', () => {
+    for (const key of ['saasify', 'dashboard', 'portfolio', 'dadriana'] as const) {
       const project = projects.find((p) => p.key === key)
       expect(project?.preview, `preview for ${key}`).toBeDefined()
     }

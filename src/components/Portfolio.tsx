@@ -8,6 +8,7 @@ const HINTS: Record<ProjectKey, [string, string]> = {
   taskmanager: ['from-cta to-coral', 'GET /api/tasks'],
   dashboard: ['from-accent to-emerald-400', '▲ Dashboard'],
   portfolio: ['from-[#7c3aed] to-coral', '◉ Portfolio'],
+  dadriana: ['from-emerald-500 to-teal-600', '❀ D\'Adriana'],
 }
 
 const PREVIEW_ALTS: Record<ProjectKey, string> = {
@@ -15,6 +16,7 @@ const PREVIEW_ALTS: Record<ProjectKey, string> = {
   taskmanager: 'Captura de Task Manager API',
   dashboard: 'Captura del panel de administración Admin Dashboard',
   portfolio: 'Captura del sitio portfolio personal',
+  dadriana: "Captura de la tienda en línea D'Adriana Tienda",
 }
 
 export default function Portfolio() {

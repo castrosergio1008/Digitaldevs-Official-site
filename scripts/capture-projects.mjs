@@ -12,8 +12,9 @@
 // - PNG -> WebP 1120x630 via ImageMagick (`-strip -quality 80`), fed on stdin
 // - each capture must weigh <= 80 KB or the script fails
 //
-// Screenshots are a photograph of the site taken on 2026-12-08. Re-run this
-// script whenever a live project is redesigned.
+// Screenshots are photographs of the sites: the original three were taken on
+// 2026-12-08 and dadriana on 2026-12-09. Re-run this script whenever a live
+// project is redesigned.
 
 import { chromium } from '@playwright/test'
 import { spawnSync } from 'node:child_process'
@@ -41,6 +42,7 @@ const TARGETS = [
   { key: 'saasify', url: 'https://saasify-landing-mu.vercel.app/', out: 'public/projects/saasify.webp' },
   { key: 'dashboard', url: 'https://dashboard-admin-mu-beige.vercel.app/', out: 'public/projects/dashboard.webp' },
   { key: 'portfolio', url: 'https://portafolio-ten-zeta-22.vercel.app/', out: 'public/projects/portfolio.webp' },
+  { key: 'dadriana', url: 'https://dadriana-tienda.vercel.app/', out: 'public/projects/dadriana.webp' },
 ]
 
 function toKb(bytes) {

@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 
 const TASK_MANAGER_URL = 'https://task-manager-api-tau-roan.vercel.app/'
-const EXPECTED_CARD_COUNT = 4
+const EXPECTED_CARD_COUNT = 5
 
 test.describe('portfolio — real project previews', () => {
-  test('renders 4 cards: 3 lazy screenshots and the taskmanager fallback mock', async ({ page }) => {
+  test('renders 5 cards: 4 lazy screenshots and the taskmanager fallback mock', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
 
     const section = page.locator('#portafolio')
